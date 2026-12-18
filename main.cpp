@@ -1,5 +1,17 @@
 #include <iostream>
+#include <string>
 using namespace std;
+
+enum class TransactionType {
+    Income,
+    Expense
+};
+
+struct Transaction {
+    string type;
+    long long amount;
+    string description;
+};
 
 void displayMenu() {
         cout << "==========================================\n";
@@ -59,6 +71,17 @@ int getChoice() {
 int main() {
     long long balance = 0;
     int choice;
+    Transaction transaksi1;
+    transaksi1.type = "Income";
+    transaksi1.amount = 500000;
+    transaksi1.description = "Uang Bulanan";
+    cout << "Transaction 1: " << transaksi1.type << ", Amount: Rp " << transaksi1.amount << ", Description: " << transaksi1.description << "\n";
+    TransactionType transactionType = TransactionType::Income;
+    if (transactionType == TransactionType::Income) {
+        cout << "Transaction Type: Income\n";
+    } else if (transactionType == TransactionType::Expense) {
+        cout << "Transaction Type: Expense\n";
+    }
     do {
         displayMenu();
         showBalance(balance);
